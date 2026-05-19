@@ -7,8 +7,8 @@ from cloudinary import uploader
 from schemas.user_schema import UserSchema, LoginSchema
 from database.connection import engine, Session, get_db, Base
 from crud.user_crud import create_user, get_current_user, authorize_user
-from cloudinary.api import resources
 from crud.pdf_crud import create_pdf_DB, get_all_pdfs
+from utils.jwt import verify_token, create_access_token
 
 # Load env
 load_dotenv()
@@ -19,12 +19,19 @@ app = FastAPI(
     description="Backend API for 11+ Mastery learning platform"
 )
 
+origins = [
+    "https://11plusmastery.netlify.app",
+]
+
+if os.getenv("ENV") == "development":
+    origins.append("http://localhost:5173")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_headers=["Authorization", "Content-Type"],
 )
 
 
