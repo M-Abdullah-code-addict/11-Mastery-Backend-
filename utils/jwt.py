@@ -5,7 +5,7 @@ import os
 
 load_dotenv()
 
-SECRET_KEY = os.getenv("SECRET_Key")
+SECRET_KEY = os.getenv("SECRET_KEY")
 ALGORITHM = os.getenv("ALGORITHM")
 EXPIRE_MINUTES = int(os.getenv("EXPIRE_MINUTES"))
 REFRESH_EXPIRE = int(os.getenv("REFRESH_EXPIRE"))
