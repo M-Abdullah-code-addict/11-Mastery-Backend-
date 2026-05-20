@@ -57,9 +57,7 @@ def upload_pdf(name: str = Form(...),password:str = Form(...) , subject: str = F
         name != os.getenv("ADMIN_USER_NAME")
         or password != os.getenv("ADMIN_PASSWORD")
     ):
-        return {
-            "detail": "This functionality is only for admin"
-        }
+        raise HTTPException(status_code=401, detail="This functionality is only for admin")
     if file.content_type != "application/pdf":
         raise HTTPException(
             status_code=400, detail="Only PDF files are allowed"
